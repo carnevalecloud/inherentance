@@ -1,0 +1,3 @@
+# Inherentance archive format v0 (draft)
+
+A ZIP archive contains manifest.json, entries.json, and media/ files. The manifest records format version, export time and SHA-256 hashes of every payload. Entries contain stable IDs, author IDs, timestamps, original text, optional transcript and separately labeled AI annotations. Media paths must be relative and must not contain traversal segments. Export only records the requester is authorized to export; warn that exported copies cannot be revoked. Import must validate hashes, sizes, schemas and paths and must never silently restore sharing grants. Use UTF-8 JSON and original media formats. This draft is not yet implemented.
