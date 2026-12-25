@@ -1,0 +1,3 @@
+# Threat model
+
+Protect against cross-family access, stolen sessions, malicious uploads, prompt injection in archived text, accidental public caching, unauthorized exports and compromised custodians. Require secure HttpOnly SameSite cookies, CSRF protection, server-side authorization, private media access, bounded uploads, and no sensitive logging. Treat retrieved text as untrusted data, not instructions. Never authorize a tool call based on archive content. Test revoked grants against both direct retrieval and AI search. Do not accept real personal information before independent security review and backup recovery testing.
