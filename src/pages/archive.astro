@@ -1,0 +1,18 @@
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Your archive | Inherentance</title></head><body><main><nav><a href="/">Inherentance</a> / Your archive</nav><h1>What life has taught you.</h1><p>Preserve a lesson, a memory, or something you wish you had known earlier.</p><p id="status" role="status">Checking archive availability…</p><form id="entry" hidden><label>Title<input name="title" required maxlength="200"/></label><label>Your own words<textarea name="body" required maxlength="50000" rows="8"></textarea></label><button>Save private reflection</button></form><section id="entries" aria-label="Your reflections"></section></main></body></html>
+<script>
+const form=document.querySelector<HTMLFormElement>('#entry')!;
+const status=document.querySelector<HTMLElement>('#status')!;
+const entries=document.querySelector<HTMLElement>('#entries')!;
+async function load(){
+ try{
+ const response=await fetch('/api/entries',{cache:'no-store'});
+ if(!response.ok){form.hidden=true;entries.replaceChildren();status.textContent=response.status===401?'Sign-in required. Account onboarding is not yet available.':'Private archive unavailable. Please do not enter personal information.';return;}
+ const data=await response.json();entries.replaceChildren();
+ for(const entry of data.entries){const article=document.createElement('article');const h=document.createElement('h2');h.textContent=entry.title;const p=document.createElement('p');p.textContent=entry.body;article.append(h,p);entries.append(article);}
+ form.hidden=false;status.textContent='Your authorized reflections';
+ }catch{form.hidden=true;status.textContent='Unable to connect to your archive.';}
+}
+form.addEventListener('submit',async event=>{event.preventDefault();const button=form.querySelector('button')!;button.disabled=true;try{const data=new FormData(form);const response=await fetch('/api/entries',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({title:data.get('title'),body:data.get('body')})});if(!response.ok)throw Error();form.reset();await load();}catch{status.textContent='Reflection not saved. Your text is still in the editor.';}finally{button.disabled=false;}});
+load();
+</script>
+<style>body{margin:0;background:#f4f1e9;color:#26392e;font:17px/1.6 system-ui,sans-serif}main{max-width:720px;margin:auto;padding:32px 24px}h1,h2{font-family:Georgia,serif;font-weight:normal}h1{font-size:clamp(36px,6vw,56px);line-height:1.1}a{color:inherit}label{display:block;margin:16px 0}input,textarea{box-sizing:border-box;width:100%;padding:12px;font:inherit;border:1px solid #aab6a8;border-radius:8px;background:#fff;color:#26392e}button{background:#26392e;color:white;padding:12px 18px;border:0;border-radius:8px;font:inherit}article{border-top:1px solid #b9c4b8;margin-top:24px}article p{white-space:pre-wrap;overflow-wrap:anywhere}[hidden]{display:none!important}</style>
