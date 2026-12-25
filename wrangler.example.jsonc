@@ -1,0 +1,16 @@
+{
+  "name": "inherentance",
+  "main": "src/worker.ts",
+  "compatibility_date": "2026-12-24",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [{
+    "binding": "DB",
+    "database_name": "inherentance",
+    "database_id": "REPLACE_WITH_D1_DATABASE_ID",
+    "migrations_dir": "migrations"
+  }]
+}
